@@ -2,6 +2,14 @@
 
 A web-based knowledge management platform designed to prevent the loss of valuable institutional knowledge due to employee turnover, student graduation, team changes and unexpected organizational disruptions.
 
+## Screenshots
+
+### Login Page
+![Login Page](Loginpage.png)
+
+### Dashboard
+![Dashboard](Dashboard.png)
+
 ## Problem Statement
 
 Institutions lose critical knowledge when people leave — project experiences, technical solutions, emergency procedures, and operational know-how walk out the door. CrisisMemory solves this by providing a centralized platform to record, organize, preserve, and retrieve institutional knowledge.

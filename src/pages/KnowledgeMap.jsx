@@ -2,16 +2,16 @@ import { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 
 const NODE_COLORS = {
-  knowledge: { bg: '#dbeafe', border: '#3b82f6', text: '#1e40af' },
-  incident: { bg: '#fef3c7', border: '#f59e0b', text: '#92400e' },
-  handover: { bg: '#ede9fe', border: '#8b5cf6', text: '#5b21b6' },
+  knowledge: { bg: 'rgba(59,130,246,0.15)', border: '#3b82f6', text: '#93c5fd', glow: 'rgba(59,130,246,0.3)' },
+  incident: { bg: 'rgba(245,158,11,0.15)', border: '#f59e0b', text: '#fcd34d', glow: 'rgba(245,158,11,0.3)' },
+  handover: { bg: 'rgba(139,92,246,0.15)', border: '#8b5cf6', text: '#c4b5fd', glow: 'rgba(139,92,246,0.3)' },
 };
 
 const EDGE_COLORS = {
   'related-incident': '#ef4444',
   'handover': '#8b5cf6',
   'similar-incident': '#f59e0b',
-  'related-context': '#6b7280',
+  'related-context': '#475569',
 };
 
 export default function KnowledgeMap() {
@@ -23,16 +23,13 @@ export default function KnowledgeMap() {
   useEffect(() => {
     const updateDims = () => {
       const container = svgRef.current?.parentElement;
-      if (container) {
-        setDimensions({ w: Math.max(container.clientWidth - 2, 600), h: 550 });
-      }
+      if (container) setDimensions({ w: Math.max(container.clientWidth - 2, 600), h: 550 });
     };
     updateDims();
     window.addEventListener('resize', updateDims);
     return () => window.removeEventListener('resize', updateDims);
   }, []);
 
-  // Build nodes from all data
   const allItems = [
     ...knowledge.map(k => ({ name: k.title, type: 'knowledge', category: k.category })),
     ...incidents.map(i => ({ name: i.title, type: 'incident', severity: i.severity })),
@@ -46,20 +43,16 @@ export default function KnowledgeMap() {
   allItems.forEach((item, i) => {
     const angle = (2 * Math.PI * i) / allItems.length - Math.PI / 2;
     const radius = Math.min(w, h) * 0.35;
-    nodeMap[item.name] = {
-      ...item,
-      x: cx + radius * Math.cos(angle),
-      y: cy + radius * Math.sin(angle),
-    };
+    nodeMap[item.name] = { ...item, x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle) };
   });
 
   const edges = connections.filter(c => nodeMap[c.source] && nodeMap[c.target]);
 
   return (
-    <div>
+    <div className="animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-800">Knowledge Connection Map</h1>
-        <p className="text-sm text-slate-500">Visualize relationships between knowledge, incidents, and handovers</p>
+        <h1 className="text-2xl font-bold text-white">Knowledge Connection Map</h1>
+        <p className="text-sm text-slate-400">Visualize relationships between knowledge, incidents, and handovers</p>
       </div>
 
       <div className="flex flex-wrap gap-4 mb-4">
@@ -68,32 +61,32 @@ export default function KnowledgeMap() {
           { label: 'Incident', color: NODE_COLORS.incident.border },
           { label: 'Handover', color: NODE_COLORS.handover.border },
         ].map(l => (
-          <div key={l.label} className="flex items-center gap-2 text-sm text-slate-600">
-            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: l.color }} /> {l.label}
+          <div key={l.label} className="flex items-center gap-2 text-sm text-slate-400">
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: l.color, boxShadow: `0 0 8px ${l.color}50` }} /> {l.label}
           </div>
         ))}
-        <div className="border-l border-slate-200 mx-1" />
+        <div className="w-px h-5 self-center" style={{ background: 'rgba(59,130,246,0.2)' }} />
         {[
           { label: 'Related Incident', color: EDGE_COLORS['related-incident'] },
           { label: 'Handover', color: EDGE_COLORS['handover'] },
           { label: 'Similar', color: EDGE_COLORS['similar-incident'] },
           { label: 'Context', color: EDGE_COLORS['related-context'] },
         ].map(l => (
-          <div key={l.label} className="flex items-center gap-2 text-sm text-slate-600">
+          <div key={l.label} className="flex items-center gap-2 text-sm text-slate-400">
             <div className="w-5 h-0.5" style={{ backgroundColor: l.color }} /> {l.label}
           </div>
         ))}
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-        <svg ref={svgRef} viewBox={`0 0 ${w} ${h}`} className="w-full" style={{ height: h }}>
+      <div className="glass-card overflow-hidden">
+        <svg ref={svgRef} viewBox={`0 0 ${w} ${h}`} className="w-full" style={{ height: h, background: 'rgba(15,23,42,0.5)' }}>
           <defs>
-            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="1" stdDeviation="2" floodOpacity="0.1" />
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
           </defs>
 
-          {/* Edges */}
           {edges.map((e, i) => {
             const s = nodeMap[e.source];
             const t = nodeMap[e.target];
@@ -101,15 +94,15 @@ export default function KnowledgeMap() {
             return (
               <line key={i}
                 x1={s.x} y1={s.y} x2={t.x} y2={t.y}
-                stroke={EDGE_COLORS[e.type] || '#cbd5e1'}
+                stroke={EDGE_COLORS[e.type] || '#334155'}
                 strokeWidth={isHighlighted ? 2.5 : 1.5}
                 strokeDasharray={e.type === 'related-context' ? '5,5' : 'none'}
-                opacity={hoveredNode ? (isHighlighted ? 1 : 0.15) : 0.6}
+                opacity={hoveredNode ? (isHighlighted ? 1 : 0.1) : 0.5}
+                filter={isHighlighted ? 'url(#glow)' : undefined}
               />
             );
           })}
 
-          {/* Nodes */}
           {Object.entries(nodeMap).map(([name, node]) => {
             const colors = NODE_COLORS[node.type];
             const isHovered = hoveredNode === name;
@@ -121,12 +114,11 @@ export default function KnowledgeMap() {
               <g key={name}
                 onMouseEnter={() => setHoveredNode(name)}
                 onMouseLeave={() => setHoveredNode(null)}
-                style={{ cursor: 'pointer', opacity: dimmed ? 0.2 : 1, transition: 'opacity 0.2s' }}
-              >
+                style={{ cursor: 'pointer', opacity: dimmed ? 0.15 : 1, transition: 'opacity 0.3s' }}>
                 <rect
-                  x={node.x - 90} y={node.y - 18} width={180} height={36} rx={8}
+                  x={node.x - 90} y={node.y - 18} width={180} height={36} rx={10}
                   fill={colors.bg} stroke={colors.border} strokeWidth={isHovered ? 2.5 : 1.5}
-                  filter={isHovered ? 'url(#shadow)' : undefined}
+                  filter={isHovered ? 'url(#glow)' : undefined}
                 />
                 <text x={node.x} y={node.y + 1} textAnchor="middle" dominantBaseline="middle"
                   fill={colors.text} fontSize={11} fontWeight={600} fontFamily="system-ui">
@@ -139,9 +131,9 @@ export default function KnowledgeMap() {
       </div>
 
       {hoveredNode && nodeMap[hoveredNode] && (
-        <div className="mt-4 bg-white rounded-xl border border-slate-200 p-4">
-          <h3 className="text-sm font-semibold text-slate-800">{hoveredNode}</h3>
-          <p className="text-xs text-slate-500 mt-1 capitalize">Type: {nodeMap[hoveredNode].type}</p>
+        <div className="mt-4 glass-card p-4 animate-fade-in">
+          <h3 className="text-sm font-semibold text-white">{hoveredNode}</h3>
+          <p className="text-xs text-slate-400 mt-1 capitalize">Type: {nodeMap[hoveredNode].type}</p>
           <p className="text-xs text-slate-500">
             Connected to: {edges.filter(e => e.source === hoveredNode || e.target === hoveredNode)
               .map(e => e.source === hoveredNode ? e.target : e.source).join(', ') || 'None'}

@@ -39,9 +39,28 @@ export default function Layout() {
   };
 
   return (
-    <div className="min-h-screen theme-bg transition-colors duration-500">
+    <div className="min-h-screen theme-bg transition-colors duration-500 relative">
+      {/* Animated Background */}
+      <div className="animated-bg">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+        <div className="orb orb-4" />
+        <div className="aurora-band" />
+        {/* Floating particles */}
+        <div className="particle" />
+        <div className="particle" />
+        <div className="particle" />
+        <div className="particle" />
+        <div className="particle" />
+        <div className="particle" />
+        <div className="particle" />
+        <div className="particle" />
+        <div className="grid-overlay" />
+      </div>
+
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="lg:ml-64">
+      <div className="lg:ml-64 relative z-10">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 px-4 py-3 flex items-center justify-between glass-header">
           <button onClick={() => setSidebarOpen(true)} className="p-1.5 rounded-lg cursor-pointer theme-text-secondary hover:theme-text transition-colors lg:hidden"

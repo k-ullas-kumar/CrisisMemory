@@ -26,7 +26,7 @@ export default function Sidebar({ open, onClose }) {
 
         {/* Logo */}
         <div className="p-5 flex items-center gap-3" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center avatar-gradient animate-pulse-glow">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center avatar-gradient logo-idle">
             <Brain className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -46,8 +46,8 @@ export default function Sidebar({ open, onClose }) {
               to={to}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200 relative ${isActive
-                  ? 'text-white font-medium'
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200 relative sidebar-nav-link ${isActive
+                  ? 'text-white font-medium sidebar-link-active'
                   : 'text-slate-400 hover:text-white'
                 }`
               }
@@ -84,7 +84,7 @@ export default function Sidebar({ open, onClose }) {
             </div>
           </div>
           <button onClick={logout}
-            className="flex items-center gap-2 text-sm text-slate-500 hover:text-red-400 transition-colors cursor-pointer px-2">
+            className="flex items-center gap-2 text-sm w-full px-3 py-2 rounded-xl cursor-pointer transition-all btn-signout">
             <LogOut className="w-4 h-4" /> Sign Out
           </button>
         </div>

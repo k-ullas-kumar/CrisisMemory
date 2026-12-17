@@ -18,10 +18,10 @@ export default function StatCard({ icon: Icon, label, value, color = 'blue', sub
   };
 
   return (
-    <div className="glass-card p-5 flex items-start gap-4 group cursor-default animate-fade-in"
+    <div className="glass-card glass-card-shimmer p-5 flex items-start gap-4 group cursor-default animate-fade-in"
       onMouseEnter={e => e.currentTarget.style.boxShadow = `0 8px 32px ${glows[color]}`}
       onMouseLeave={e => e.currentTarget.style.boxShadow = 'none'}>
-      <div className="p-3 rounded-xl shrink-0 transition-transform duration-300 group-hover:scale-110"
+      <div className="p-3 rounded-xl shrink-0 transition-transform duration-300 group-hover:scale-110 animate-breathe"
         style={{ background: gradients[color] }}>
         <Icon className="w-5 h-5 text-white" />
       </div>

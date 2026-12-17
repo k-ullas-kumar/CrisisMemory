@@ -30,18 +30,17 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #020617 0%, #0f172a 30%, #1e1b4b 60%, #0f172a 100%)' }}>
 
-      {/* Animated background orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full opacity-20 animate-float"
-          style={{ background: 'radial-gradient(circle, #3b82f6 0%, transparent 70%)' }} />
-        <div className="absolute bottom-1/4 -right-32 w-80 h-80 rounded-full opacity-15"
-          style={{ background: 'radial-gradient(circle, #6366f1 0%, transparent 70%)', animation: 'float 4s ease-in-out infinite reverse' }} />
-        <div className="absolute top-10 right-1/4 w-64 h-64 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #06b6d4 0%, transparent 70%)', animation: 'float 5s ease-in-out infinite' }} />
-
-        {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
+      {/* Animated background */}
+      <div className="animated-bg">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+        <div className="orb orb-4" />
+        <div className="aurora-band" />
+        <div className="particle" /><div className="particle" /><div className="particle" />
+        <div className="particle" /><div className="particle" /><div className="particle" />
+        <div className="particle" /><div className="particle" />
+        <div className="grid-overlay" />
       </div>
 
       <div className="w-full max-w-md relative z-10 animate-scale-in">

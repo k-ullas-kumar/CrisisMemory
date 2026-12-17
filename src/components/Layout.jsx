@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { Outlet, Navigate, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
+import InteractiveBackground from './InteractiveBackground';
+import CustomCursor from './CustomCursor';
 import { Menu, Bell, Sun, Moon, X, Clock, LifeBuoy, MessageCircle, CheckCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -40,22 +42,22 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen theme-bg transition-colors duration-500 relative">
-      {/* Animated Background */}
+      {/* Custom 3D Cursor */}
+      <CustomCursor />
+
+      {/* Interactive Network Background — reacts to cursor */}
+      <InteractiveBackground />
+
+      {/* CSS Animated Background Layer */}
       <div className="animated-bg">
         <div className="orb orb-1" />
         <div className="orb orb-2" />
         <div className="orb orb-3" />
         <div className="orb orb-4" />
         <div className="aurora-band" />
-        {/* Floating particles */}
-        <div className="particle" />
-        <div className="particle" />
-        <div className="particle" />
-        <div className="particle" />
-        <div className="particle" />
-        <div className="particle" />
-        <div className="particle" />
-        <div className="particle" />
+        <div className="particle" /><div className="particle" /><div className="particle" />
+        <div className="particle" /><div className="particle" /><div className="particle" />
+        <div className="particle" /><div className="particle" />
         <div className="grid-overlay" />
       </div>
 

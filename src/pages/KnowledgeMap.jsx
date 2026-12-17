@@ -51,8 +51,8 @@ export default function KnowledgeMap() {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white">Knowledge Connection Map</h1>
-        <p className="text-sm text-slate-400">Visualize relationships between knowledge, incidents, and handovers</p>
+        <h1 className="text-2xl font-bold theme-text">Knowledge Connection Map</h1>
+        <p className="text-sm theme-text-secondary">Visualize relationships between knowledge, incidents, and handovers</p>
       </div>
 
       <div className="flex flex-wrap gap-4 mb-4">

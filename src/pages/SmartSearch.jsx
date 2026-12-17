@@ -32,14 +32,14 @@ export default function SmartSearch() {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white">Ask Institutional Memory</h1>
-        <p className="text-sm text-slate-400">Search across all knowledge, incidents, and handovers</p>
+        <h1 className="text-2xl font-bold theme-text">Ask Institutional Memory</h1>
+        <p className="text-sm theme-text-secondary">Search across all knowledge, incidents, and handovers</p>
       </div>
 
       <div className="glass-card p-6 mb-6">
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="w-5 h-5 text-cyan-400" />
-          <span className="text-sm font-medium text-slate-300">Ask a question or search for information</span>
+          <span className="text-sm font-medium theme-text-secondary">Ask a question or search for information</span>
         </div>
         <div className="flex gap-2">
           <div className="relative flex-1">
@@ -78,7 +78,7 @@ export default function SmartSearch() {
 
       {hasSearched && (
         <div>
-          <p className="text-sm text-slate-400 mb-4">
+          <p className="text-sm theme-text-secondary mb-4">
             {results.length} result{results.length !== 1 ? 's' : ''} found for "{query}"
           </p>
 

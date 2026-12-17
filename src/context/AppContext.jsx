@@ -24,12 +24,21 @@ export function AppProvider({ children }) {
   const [users] = useState(sampleUsers);
   const [connections] = useState(knowledgeConnections);
   const [isAuthenticated, setIsAuthenticated] = useState(initial?.isAuthenticated ?? false);
+  const [helpRequests, setHelpRequests] = useState(initial?.helpRequests ?? []);
+  const [notifications, setNotifications] = useState(initial?.notifications ?? []);
+  const [theme, setTheme] = useState(initial?.theme ?? 'dark');
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      currentUser, knowledge, incidents, handovers, isAuthenticated,
+      currentUser, knowledge, incidents, handovers, isAuthenticated, helpRequests, notifications, theme,
     }));
-  }, [currentUser, knowledge, incidents, handovers, isAuthenticated]);
+  }, [currentUser, knowledge, incidents, handovers, isAuthenticated, helpRequests, notifications, theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
   const login = (email, password) => {
     const user = users.find(u => u.email === email);
@@ -57,6 +66,82 @@ export function AppProvider({ children }) {
     setHandovers(prev => [{ ...item, id: uuid(), date: new Date().toISOString().slice(0, 10) }, ...prev]);
   };
 
+  const sendHelpRequest = (incidentId, message) => {
+    const incident = incidents.find(i => i.id === incidentId);
+    if (!incident) return;
+    const request = {
+      id: uuid(),
+      incidentId,
+      incidentTitle: incident.title,
+      requestedBy: currentUser.name,
+      requestedByAvatar: currentUser.avatar,
+      message,
+      timestamp: new Date().toISOString(),
+      responses: [],
+      status: 'open',
+    };
+    setHelpRequests(prev => [request, ...prev]);
+    // Create notification for all users
+    const notification = {
+      id: uuid(),
+      type: 'help_request',
+      title: `Help needed: ${incident.title}`,
+      message: `${currentUser.name} is stuck and needs help — "${message}"`,
+      from: currentUser.name,
+      fromAvatar: currentUser.avatar,
+      incidentId,
+      helpRequestId: request.id,
+      timestamp: new Date().toISOString(),
+      read: false,
+    };
+    setNotifications(prev => [notification, ...prev]);
+  };
+
+  const respondToHelp = (helpRequestId, responseMessage) => {
+    setHelpRequests(prev => prev.map(hr => hr.id === helpRequestId ? {
+      ...hr,
+      responses: [...hr.responses, {
+        id: uuid(),
+        from: currentUser.name,
+        fromAvatar: currentUser.avatar,
+        message: responseMessage,
+        timestamp: new Date().toISOString(),
+      }],
+    } : hr));
+    const hr = helpRequests.find(h => h.id === helpRequestId);
+    if (hr) {
+      const notification = {
+        id: uuid(),
+        type: 'help_response',
+        title: `Response on: ${hr.incidentTitle}`,
+        message: `${currentUser.name} responded to help request — "${responseMessage.slice(0, 80)}"`,
+        from: currentUser.name,
+        fromAvatar: currentUser.avatar,
+        incidentId: hr.incidentId,
+        helpRequestId,
+        timestamp: new Date().toISOString(),
+        read: false,
+      };
+      setNotifications(prev => [notification, ...prev]);
+    }
+  };
+
+  const resolveHelpRequest = (helpRequestId) => {
+    setHelpRequests(prev => prev.map(hr => hr.id === helpRequestId ? { ...hr, status: 'resolved' } : hr));
+  };
+
+  const markNotificationRead = (notificationId) => {
+    setNotifications(prev => prev.map(n => n.id === notificationId ? { ...n, read: true } : n));
+  };
+
+  const markAllNotificationsRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+  };
+
+  const clearNotifications = () => {
+    setNotifications([]);
+  };
+
   const searchKnowledge = (query) => {
     const q = query.toLowerCase();
     const results = [];
@@ -78,12 +163,17 @@ export function AppProvider({ children }) {
     return results;
   };
 
+  const unreadCount = notifications.filter(n => !n.read).length;
+
   return (
     <AppContext.Provider value={{
       currentUser, users, knowledge, incidents, handovers, connections,
       isAuthenticated, login, logout,
       addKnowledge, addIncident, addHandover, searchKnowledge,
       setKnowledge, setIncidents,
+      helpRequests, sendHelpRequest, respondToHelp, resolveHelpRequest,
+      notifications, unreadCount, markNotificationRead, markAllNotificationsRead, clearNotifications,
+      theme, toggleTheme,
     }}>
       {children}
     </AppContext.Provider>

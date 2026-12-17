@@ -37,8 +37,8 @@ export default function KnowledgeVault() {
     <div className="animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white">Knowledge Vault</h1>
-          <p className="text-sm text-slate-400">{knowledge.length} articles stored</p>
+          <h1 className="text-2xl font-bold theme-text">Knowledge Vault</h1>
+          <p className="text-sm theme-text-secondary">{knowledge.length} articles stored</p>
         </div>
         <button onClick={() => setShowAdd(true)}
           className="btn-gradient flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
@@ -69,7 +69,7 @@ export default function KnowledgeVault() {
         {filtered.map((k, idx) => (
           <div key={k.id} className="glass-card overflow-hidden animate-fade-in"
             style={{ animationDelay: `${idx * 50}ms`, borderColor: k.isOutdated ? 'rgba(245,158,11,0.3)' : undefined }}>
-            <div className="px-5 py-4 cursor-pointer transition-colors hover:bg-white/[0.03]" onClick={() => setExpanded(expanded === k.id ? null : k.id)}>
+            <div className="px-5 py-4 cursor-pointer transition-colors hover-glow" onClick={() => setExpanded(expanded === k.id ? null : k.id)}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">

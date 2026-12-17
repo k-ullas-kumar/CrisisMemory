@@ -27,8 +27,8 @@ export default function Handover() {
     <div className="animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white">Smart Handover</h1>
-          <p className="text-sm text-slate-400">Preserve knowledge when members leave</p>
+          <h1 className="text-2xl font-bold theme-text">Smart Handover</h1>
+          <p className="text-sm theme-text-secondary">Preserve knowledge when members leave</p>
         </div>
         <button onClick={() => setShowAdd(true)}
           className="btn-gradient flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
@@ -39,7 +39,7 @@ export default function Handover() {
       <div className="space-y-4">
         {handovers.map((h, idx) => (
           <div key={h.id} className="glass-card overflow-hidden animate-fade-in" style={{ animationDelay: `${idx * 50}ms` }}>
-            <div className="px-5 py-4 cursor-pointer transition-colors hover:bg-white/[0.03]" onClick={() => setExpanded(expanded === h.id ? null : h.id)}>
+            <div className="px-5 py-4 cursor-pointer transition-colors hover-glow" onClick={() => setExpanded(expanded === h.id ? null : h.id)}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="text-sm font-semibold text-slate-200">{h.title}</h3>

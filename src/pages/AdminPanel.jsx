@@ -41,8 +41,8 @@ export default function AdminPanel() {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white">Admin Panel</h1>
-        <p className="text-sm text-slate-400">Manage users, content, and permissions</p>
+        <h1 className="text-2xl font-bold theme-text">Admin Panel</h1>
+        <p className="text-sm theme-text-secondary">Manage users, content, and permissions</p>
       </div>
 
       <div className="flex gap-1 p-1 mb-6 w-fit rounded-xl" style={{ background: 'rgba(15,23,42,0.5)', border: '1px solid rgba(59,130,246,0.1)' }}>

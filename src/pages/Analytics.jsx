@@ -43,8 +43,8 @@ export default function Analytics() {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white">Analytics Dashboard</h1>
-        <p className="text-sm text-slate-400">Institutional memory insights and metrics</p>
+        <h1 className="text-2xl font-bold theme-text">Analytics Dashboard</h1>
+        <p className="text-sm theme-text-secondary">Institutional memory insights and metrics</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -56,7 +56,7 @@ export default function Analytics() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div className="glass-card p-5">
-          <h2 className="text-sm font-semibold text-white mb-4">Knowledge by Category</h2>
+          <h2 className="text-sm font-semibold theme-text mb-4">Knowledge by Category</h2>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={categoryData}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(59,130,246,0.1)" />
@@ -75,7 +75,7 @@ export default function Analytics() {
         </div>
 
         <div className="glass-card p-5">
-          <h2 className="text-sm font-semibold text-white mb-4">Incidents by Severity</h2>
+          <h2 className="text-sm font-semibold theme-text mb-4">Incidents by Severity</h2>
           <ResponsiveContainer width="100%" height={260}>
             <PieChart>
               <Pie data={severityData} dataKey="count" nameKey="name" cx="50%" cy="50%" outerRadius={90}
@@ -92,7 +92,7 @@ export default function Analytics() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="glass-card p-5">
-          <h2 className="text-sm font-semibold text-white mb-4">Most Viewed Articles</h2>
+          <h2 className="text-sm font-semibold theme-text mb-4">Most Viewed Articles</h2>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={topViewed} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(59,130,246,0.1)" />
@@ -111,7 +111,7 @@ export default function Analytics() {
         </div>
 
         <div className="glass-card p-5">
-          <h2 className="text-sm font-semibold text-white mb-4">Contribution Scores</h2>
+          <h2 className="text-sm font-semibold theme-text mb-4">Contribution Scores</h2>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={contributionData}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(59,130,246,0.1)" />
